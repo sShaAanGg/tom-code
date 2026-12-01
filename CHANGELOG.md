@@ -2,6 +2,12 @@
 
 User-facing changes per version. Format: [Keep a Changelog](https://keepachangelog.com), versioning: [SemVer](https://semver.org).
 
+## [Unreleased]
+
+### Added
+- Commit rules (concise messages, no Claude trailer, change map) are injected into every session.
+- `git commit` commands with a Claude co-author trailer are denied (best effort).
+
 ## [0.2.0] - 2026-11-26
 
 ### Changed

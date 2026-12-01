@@ -22,8 +22,11 @@ tom-code/
 │   ├── commit-msg          # Git hook: strips Claude Co-Authored-By trailers
 │   └── pre-commit          # Git hook: warns when this README tree drifts from tracked files
 ├── hooks/
-│   └── hooks.json          # Hook config: SessionStart (tutor on), SessionEnd (clear flags), PostToolUse record, Stop quiz
+│   └── hooks.json          # Hook config: SessionStart (tutor on + commit rules), SessionEnd, PreToolUse, PostToolUse, Stop
+├── context/
+│   └── commit-rules.md     # Commit rules injected into every session by SessionStart
 ├── scripts/
+│   ├── block-attribution.sh # PreToolUse(Bash): deny git commit with a Claude co-author trailer
 │   ├── toggle-mode.sh      # Per-session tutor/leetcode flags in ${CLAUDE_PLUGIN_ROOT}/.state/
 │   └── tutor-quiz.sh       # End-of-turn quiz: record edited files, block Stop once to quiz
 ├── skills/
@@ -66,9 +69,10 @@ The plugin is active only for that session. Repeat the flag to load several plug
 `claude --plugin-dir /path/to/tom-code --plugin-dir /path/to/other-plugin`.
 
 ## Features
-1. Tell the model to avoid the attribution trailer and extremely verbose commit messages to save tokens.  
-    a. Prompt-only, so not guaranteed. For reliability, set `"attribution": {"commit": ""}` in `~/.claude/settings.json` yourself.  
-    b. Hard guarantee for this repo: `git config core.hooksPath githooks` enables the `commit-msg` hook that deletes the trailer line.
+1. **Commit rules** — no attribution trailer, concise messages. Injected into every session via SessionStart (`context/commit-rules.md`).  
+    a. Concise messages are prompt-only (needs judgment). Also set `"attribution": {"commit": ""}` in `~/.claude/settings.json` yourself.  
+    b. Trailer blocking is best effort: a PreToolUse hook denies common `git commit` commands containing it, in any repo. It matches command text, so it cannot see `-F <file>` messages, can miss unusual syntax, and can deny a message that merely mentions the trailer. Needs `jq`; without it the check is skipped.  
+    c. In this repo, the `commit-msg` hook (`git config core.hooksPath githooks`) also strips it from the final message, unless skipped with `--no-verify`.
 2. **Tutor mode** (`/tutor on|off`, on by default) — Claude guides with questions instead of direct answers. After code edits, quizzes you about the change. ([Reference](https://www.youtube.com/watch?v=uXC7OuCas2Q))  
     a. Quizzes once per turn, not per edit: PostToolUse records edited files, the Stop hook blocks once to quiz on core logic (labels from `/changemap`). Non-edit turns (explanations) rely on the prompt rule only: it works well enough, and a hook would cost an extra model call every turn.  
     b. Sometimes I feel the mode is a bit too harsh to work in, but maybe it's actually helpful for learning.  
