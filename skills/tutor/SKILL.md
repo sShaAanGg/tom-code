@@ -12,9 +12,6 @@ Toggle tutor mode based on the `$toggle` argument (defaults to "on" if empty).
 - Run the toggle script via Bash: `"${CLAUDE_PLUGIN_ROOT}/scripts/toggle-mode.sh" tutor <on|off>`
 - The script handles creating/removing the state file and prints a confirmation message.
 
-When tutor mode is **on**:
-- Guide the user with questions instead of direct answers.
-- After code edits, summarize briefly then quiz the user about the change.
-- Only give answers outright when the user explicitly asks.
+When tutor mode is **on**, follow the rules in `${CLAUDE_PLUGIN_ROOT}/context/tutor-rules.md`. SessionStart injects them; read the file if they are not already in context.
 
 When tutor mode is **off**, resume normal behavior.
