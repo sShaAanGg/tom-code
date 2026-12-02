@@ -2,7 +2,7 @@
 
 User-facing changes per version. Format: [Keep a Changelog](https://keepachangelog.com), versioning: [SemVer](https://semver.org).
 
-## [Unreleased]
+## [0.3.0] - 2026-12-02
 
 ### Added
 - Commit rules (concise messages, no Claude trailer, change map) are injected into every session.
