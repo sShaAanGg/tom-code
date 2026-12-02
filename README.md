@@ -3,7 +3,8 @@
 ```
 /plugin install tom-code --marketplace sShaAanGg/tom-code
 ```
-Requires Claude Code 2.1.275+.
+Requires Claude Code 2.1.275+, Bash and `jq`. On Windows, use WSL, or Git Bash plus `jq`.
+Without them you get a warning at session start, and tutor mode auto-start, the quiz and trailer blocking are off. Commit rules still load.
 
 ## Project Structure
 
@@ -28,6 +29,7 @@ tom-code/
 │   └── tutor-rules.md      # Tutor rules injected into every session by SessionStart
 ├── scripts/
 │   ├── block-attribution.sh # PreToolUse(Bash): deny git commit with a Claude co-author trailer
+│   ├── session-start.sh    # SessionStart: tutor on + rules, or warn if jq is missing
 │   ├── toggle-mode.sh      # Per-session tutor/leetcode flags in ${CLAUDE_PLUGIN_ROOT}/.state/
 │   └── tutor-quiz.sh       # End-of-turn quiz: record edited files, block Stop once to quiz
 ├── skills/
@@ -41,6 +43,7 @@ tom-code/
 │   │   └── SKILL.md        # `/changemap [chat|md] [ref]`: annotated change summary
 │   └── tracesupport/
 │       └── SKILL.md        # `/tracesupport [chat|md] [ref]`: data/control flow walkthrough
+├── .gitattributes          # LF line endings for Bash scripts (Windows checkouts)
 ├── AGENTS.md               # Project instructions (imported by CLAUDE.md)
 ├── CHANGELOG.md            # User-facing changes per version
 ├── CLAUDE.md               # Claude Code project instructions
@@ -56,6 +59,20 @@ git config core.hooksPath githooks
 ```
 
 Opening this repo in Claude Code runs this automatically (SessionStart hook in `.claude/settings.json`).
+
+### Hook commands run in two shells
+
+Claude Code runs hook commands in `sh`/Git Bash, or in PowerShell on Windows without Git Bash, and has no per-OS switch. So each command in `hooks/hooks.json` is valid in both:
+
+```
+echo --% >/dev/null;: ' | out-null
+<#'
+<Bash half>; exit $?
+#>
+<PowerShell half>
+```
+
+Bash sees the first lines as a quoted string and exits before `#>`. PowerShell sees the Bash half as a `<# #>` comment. Use `$CLAUDE_PLUGIN_ROOT` without braces, so each shell reads the environment variable.
 
 ## Usage
 

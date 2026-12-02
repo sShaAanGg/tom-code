@@ -5,15 +5,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/toggle-mode.sh\" tutor on"
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\ncat \"$CLAUDE_PLUGIN_ROOT/context/commit-rules.md\"; exit $?\n#>\nGet-Content \"$env:CLAUDE_PLUGIN_ROOT/context/commit-rules.md\""
           },
           {
             "type": "command",
-            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/context/commit-rules.md\""
-          },
-          {
-            "type": "command",
-            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/context/tutor-rules.md\""
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\n\"$CLAUDE_PLUGIN_ROOT/scripts/session-start.sh\"; exit $?\n#>\nWrite-Output '{\"systemMessage\":\"[tom-code] Bash not found: tutor mode, the end-of-turn quiz and commit trailer blocking are off. Use WSL, or install Git Bash and jq.\"}'"
           }
         ]
       }
@@ -23,7 +19,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/toggle-mode.sh\" all off"
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\n\"$CLAUDE_PLUGIN_ROOT/scripts/toggle-mode.sh\" all off 2>/dev/null || true; exit $?\n#>\nexit 0"
           }
         ]
       }
@@ -34,7 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/tutor-quiz.sh\" record"
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\n\"$CLAUDE_PLUGIN_ROOT/scripts/tutor-quiz.sh\" record; exit $?\n#>\nexit 0"
           }
         ]
       }
@@ -44,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/tutor-quiz.sh\" stop"
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\n\"$CLAUDE_PLUGIN_ROOT/scripts/tutor-quiz.sh\" stop; exit $?\n#>\nexit 0"
           }
         ]
       }
@@ -55,7 +51,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/block-attribution.sh\""
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\n\"$CLAUDE_PLUGIN_ROOT/scripts/block-attribution.sh\"; exit $?\n#>\nexit 0"
           }
         ]
       }

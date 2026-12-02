@@ -8,6 +8,9 @@ ACTION="${1:?Usage: tutor-quiz.sh <record|stop>}"
 ROOT="${CLAUDE_PLUGIN_ROOT:-.}"
 STATE_DIR="$ROOT/.state"
 
+# No jq: skip quietly. session-start.sh has already warned the user.
+command -v jq >/dev/null 2>&1 || exit 0
+
 payload="$(cat)"
 SID="$(jq -r '.session_id // empty' <<<"$payload")"
 [[ "$SID" =~ ^[A-Za-z0-9-]+$ ]] || exit 0   # no session: do nothing, never break the turn

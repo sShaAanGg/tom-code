@@ -8,6 +8,11 @@ User-facing changes per version. Format: [Keep a Changelog](https://keepachangel
 - Commit rules (concise messages, no Claude trailer, change map) are injected into every session.
 - `git commit` commands with a Claude co-author trailer are denied (best effort).
 - Full tutor mode rules are injected into every session, so default-on tutor mode works in any repo.
+- Warning at session start when Bash or `jq` is missing.
+
+### Fixed
+- Hooks no longer error without `jq` or in PowerShell; features that need Bash and `jq` are skipped.
+- Bash scripts keep LF line endings on Windows checkouts.
 
 ## [0.2.0] - 2026-11-26
 
